@@ -3,7 +3,7 @@ import connectDB from './config/db.js';
 import jobRoutes from './routes/jobRoutes.js';
 import cors from 'cors';
 
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 8080;
 const app = express();
 
 app.use(cors());
