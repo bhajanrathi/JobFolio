@@ -1,10 +1,13 @@
 import express from 'express';
 import Job from '../models/Job.js';
+import authenticateToken from '../middlewares/authMiddleware.js';
 const router = express.Router();
+
+router.use(authenticateToken);
 
 router.get('/', async (req, res) => {
     try {
-        let jobs = await Job.find({});
+        let jobs = await Job.find({ userId: req.user.id });
         return res.json(jobs);
     } catch (error) {
         return res.status(500).json({ message: error.message });
@@ -14,6 +17,8 @@ router.get('/', async (req, res) => {
 router.post('/', async (req, res) => {
     try {
         let job = new Job(req.body);
+        console.log(req.user);
+        job.userId = req.user.id;
         await job.save();
         return res.status(201).json(job);
     } catch (error) {
@@ -23,16 +28,17 @@ router.post('/', async (req, res) => {
 
 router.get('/:id', async (req, res) => {
     try {
-        let job = await Job.findById(req.params.id);
+        let job = await Job.findOne({ _id: req.params.id, userId: req.user.id });
         if (!job) return res.status(404).json({ "message": "Job not found!" });
         return res.json(job);
     } catch (error) {
         return res.status(500).json({ message: error.message });
     }
 });
+
 router.put('/:id', async (req, res) => {
     try {
-        let job = await Job.findByIdAndUpdate(req.params.id, { ...req.body }, { returnDocument: 'after', runValidators: true });
+        let job = await Job.findOneAndUpdate({ _id : req.params.id, userId: req.user.id }, { ...req.body }, { returnDocument: 'after', runValidators: true });
         if (!job) return res.status(404).json({ "message": "Job not found!" });
         return res.status(200).json(job);
     } catch (error) {
@@ -40,9 +46,10 @@ router.put('/:id', async (req, res) => {
     }
 
 });
+
 router.delete('/:id', async (req, res) => {
     try {
-        let job = await Job.findByIdAndDelete(req.params.id);
+        let job = await Job.findOneAndDelete({ _id : req.params.id, userId: req.user.id });
         if (!job) return res.status(404).json({ "message": "Job not found!" });
         return res.status(200).json({ "message": 'Deleted successfully' });
     } catch (error) {

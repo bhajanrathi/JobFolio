@@ -1,5 +1,6 @@
 import { useState, createContext, useContext, useEffect } from "react";
 import { getAllJobs, postJob, getJob, updateJob, deleteJob } from "../api/api.js";
+import {useAuth} from './AuthContext.jsx'
 
 export const JobContext = createContext();
 
@@ -8,6 +9,7 @@ export function JobContextProvider({ children }) {
     const [jobs, setJobs] = useState([]);
     const [job, setJob] = useState({});
     const [error, setError] = useState();
+    const {token} = useAuth();
 
     const fetchAllJobs = async () => {
         setLoading(true);
@@ -74,8 +76,9 @@ export function JobContextProvider({ children }) {
     const clearError = () => setError(null);
 
     useEffect(() => {
-        fetchAllJobs();
-    }, []);
+        if(token) fetchAllJobs();
+        else setJobs([]);
+    }, [token]);
 
     return (
         <JobContext.Provider value={{ loading, jobs, job, error, fetchAllJobs, fetchJobById, createJob, editJob, removeJob, clearError }}>

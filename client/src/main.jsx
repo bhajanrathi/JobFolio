@@ -4,13 +4,16 @@ import { BrowserRouter } from 'react-router-dom';
 import { JobContextProvider } from './context/JobContext.jsx';
 import App from './App.jsx'
 import './index.css';
+import { AuthContextProvider } from './context/AuthContext.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <JobContextProvider>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </JobContextProvider>
+    <AuthContextProvider>
+      <JobContextProvider>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </JobContextProvider>
+    </AuthContextProvider>
   </StrictMode>,
 )

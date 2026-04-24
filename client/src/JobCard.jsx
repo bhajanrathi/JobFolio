@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 function JobCard({ job }) {
     const navigate = useNavigate();
     const { removeJob } = useJobs();
-    let notesPresent = job.notes.length !== 0 ? true : false;
-    let linkPresent = job.link.length !== 0 ? true : false;
+    let notesPresent = job.notes?.length !== 0 ? true : false;
+    let linkPresent = job.link?.length !== 0 ? true : false;
 
     const statusColors = {
         Applied: 'bg-blue-900 text-blue-400',
@@ -13,7 +13,7 @@ function JobCard({ job }) {
         Rejected: 'bg-red-900 text-red-400',
     }
     return (
-        <div className="bg-gray-900 p-5 border border-gray-800 rounded-xl shadow-sm hover:border-violet-500 transition-colors">
+        <div className="bg-gray-900 p-5 border border-gray-800 rounded-xl shadow-sm hover:border-violet-500 transition-colors" onClick={() => navigate(`/edit/${job._id}`)}>
             <h4 className="text-xl font-bold text-gray-800 dark:text-white mb-1">{job.company}</h4>
             <h5 className="text-lg text-gray-600 dark:text-gray-300 mb-3">{job.role}</h5>
             <span className={`inline-block px-3 py-1 text-sm rounded-full ${statusColors[job.status]} mb-3`}>{job.status}</span>
