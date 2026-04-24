@@ -9,7 +9,7 @@ function Register() {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setFormData(prev => ({...prev, [name]:value}));
+        setFormData(prev => ({ ...prev, [name]:value }));
     }
 
     const handleSubmit = async (e) => {
@@ -19,6 +19,7 @@ function Register() {
         }
         let success = await signUp(formData.email, formData.password);
         console.log(success);
+        setFormData({ email: '', password: '', confirmPassword: '' });
         if(success)  navigate('/');
     }
     return (

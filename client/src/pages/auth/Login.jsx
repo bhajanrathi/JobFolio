@@ -3,26 +3,21 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx'
 function Login() {
     const { signIn, signUp, signOut, error } = useAuth();
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
+    const [formData, setFormData] = useState({ email: '', password: '' });
 
     const navigate = useNavigate();
 
-    const handleEmail = (e) => {
-        const { value } = e.target;
-        setEmail(value);
-    }
-
-    const handlePassword = (e) => {
-        const { value } = e.target;
-        setPassword(value);
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({ ...prev, [name]: value }));
     }
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        let success = await signIn(email, password);
+        let success = await signIn(formData.email, formData.password);
         console.log(success);
-        if(success)  navigate('/');
+        setFormData({ email: '', password: '' });
+        if (success) navigate('/');
     }
 
     return (
@@ -35,8 +30,8 @@ function Login() {
                             <label className="text-xs font-medium text-gray-400">Email</label>
                             <input
                                 name="email"
-                                onChange={handleEmail}
-                                value={email}
+                                onChange={handleChange}
+                                value={formData.email}
                                 placeholder="write email"
                                 rows={3}
                                 className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gray-500 resize-none"
@@ -47,8 +42,8 @@ function Login() {
                             <label className="text-xs font-medium text-gray-400">Password</label>
                             <input
                                 name="password"
-                                onChange={handlePassword}
-                                value={password}
+                                onChange={handleChange}
+                                value={formData.password}
                                 type="password"
                                 placeholder="write password"
                                 className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gray-500"
