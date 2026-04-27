@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext.jsx'
 function Register() {
     const { signIn, signUp, signOut, error } = useAuth();
     const [formData, setFormData] = useState({email: '', password: '', confirmPassword: ''});
+    const [loading, setLoading] = useState(false);
 
     const navigate = useNavigate();
 
@@ -14,11 +15,14 @@ function Register() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setLoading(true);
         if(formData.password != formData.confirmPassword) {
+            setLoading(false);
             return;
         }
         let success = await signUp(formData.email, formData.password);
         console.log(success);
+        setLoading(false);
         if(success)  {
             setFormData({ email: '', password: '', confirmPassword: '' });
             navigate('/');
@@ -78,12 +82,13 @@ function Register() {
                         >
                             Already Registered
                         </button>
-                        <button
+                        {loading && <p className='text-blue-400 text-sm'>Signing up...</p>}
+                        {!loading && <button
                             type="submit"
                             className="px-4 py-2 text-sm font-medium text-gray-950 bg-white rounded-lg hover:bg-gray-100"
                         >
                             Sign up
-                        </button>
+                        </button>}
                     </div>
                 </form>
             </div>

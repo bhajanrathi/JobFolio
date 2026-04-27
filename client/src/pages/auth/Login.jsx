@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 function Login() {
     const { signIn, signUp, signOut, error } = useAuth();
     const [formData, setFormData] = useState({ email: '', password: '' });
+    const [loading, setLoading] = useState(false);
 
     const navigate = useNavigate();
 
@@ -30,8 +31,10 @@ function Login() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setLoading(true);
         let success = await signIn(formData.email, formData.password);
         console.log(success);
+        setLoading(false);
         if (success) {
             setFormData({ email: '', password: '' });
             navigate('/');
@@ -83,12 +86,13 @@ function Login() {
                         >
                             Create new Account
                         </button>
-                        <button
+                        {loading && <p className='text-blue-400 text-sm'>Logging in...</p>}
+                        {!loading && <button
                             type="submit"
                             className="px-4 py-2 text-sm font-medium text-gray-950 bg-white rounded-lg hover:bg-gray-100"
                         >
                             Login
-                        </button>
+                        </button>}
                     </div>
                 </form>
             </div>
