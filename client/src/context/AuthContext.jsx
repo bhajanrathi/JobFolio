@@ -1,6 +1,6 @@
 // AuthContext.js
+import { createContext, useContext, useState } from 'react';
 import { login, register } from '../api/api.js';
-import { useState, createContext, useContext } from 'react';
 
 export const AuthContext = createContext();
 
@@ -54,9 +54,10 @@ export function AuthContextProvider({ children }) {
   };
 
   // Sign out function
-  const signOut = () => {
+  const signOut = (callback) => {
     setToken(null);
     localStorage.removeItem('authToken');
+    if (callback) callback();
   };
 
   return (

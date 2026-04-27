@@ -19,8 +19,10 @@ function Register() {
         }
         let success = await signUp(formData.email, formData.password);
         console.log(success);
-        setFormData({ email: '', password: '', confirmPassword: '' });
-        if(success)  navigate('/');
+        if(success)  {
+            setFormData({ email: '', password: '', confirmPassword: '' });
+            navigate('/');
+        }
     }
     return (
         <div className="min-h-screen bg-gray-950 flex items-center justify-center p-6">

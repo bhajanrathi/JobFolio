@@ -1,11 +1,27 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext.jsx'
+import { useAuth } from '../../context/AuthContext.jsx';
 function Login() {
     const { signIn, signUp, signOut, error } = useAuth();
     const [formData, setFormData] = useState({ email: '', password: '' });
 
     const navigate = useNavigate();
+
+    const handleSignOut = () => {
+        signOut(() => setFormData({ email: '', password: '' }));
+    };
+
+    // Clear form on component mount
+    useEffect(() => {
+        setFormData({ email: '', password: '' });
+    }, []);
+
+    // Clear form when user signs out
+    useEffect(() => {
+        if (!localStorage.getItem('authToken')) {
+            setFormData({ email: '', password: '' });
+        }
+    }, []);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -16,8 +32,10 @@ function Login() {
         e.preventDefault();
         let success = await signIn(formData.email, formData.password);
         console.log(success);
-        setFormData({ email: '', password: '' });
-        if (success) navigate('/');
+        if (success) {
+            setFormData({ email: '', password: '' });
+            navigate('/');
+        }
     }
 
     return (
@@ -58,7 +76,10 @@ function Login() {
                         <button
                             type="button"
                             className="px-4 py-2 text-sm text-gray-400 border border-gray-700 rounded-lg hover:bg-gray-800"
-                            onClick={() => navigate('../../auth/register')}
+                            onClick={() => {
+                                handleSignOut();
+                                navigate('../../auth/register');
+                            }}
                         >
                             Create new Account
                         </button>
