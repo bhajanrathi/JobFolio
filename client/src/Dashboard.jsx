@@ -1,11 +1,11 @@
 import { useJobs } from "./context/UseJobs.js";
 
 function Dashboard() {
-    const { jobs } = useJobs();
-    const applied = jobs.filter((job) => job.status === 'Applied');
-    const interview = jobs.filter((job) => job.status === 'Interview');
-    const offer = jobs.filter((job) => job.status === 'Offer');
-    const rejected = jobs.filter((job) => job.status === 'Rejected');
+    const { searchedJobs } = useJobs();
+    const applied = searchedJobs.filter((job) => job.status === 'Applied');
+    const interview = searchedJobs.filter((job) => job.status === 'Interview');
+    const offer = searchedJobs.filter((job) => job.status === 'Offer');
+    const rejected = searchedJobs.filter((job) => job.status === 'Rejected');
 
     return (
         <div className="grid grid-cols-5 gap-3 mb-2">

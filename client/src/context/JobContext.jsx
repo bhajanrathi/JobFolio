@@ -1,6 +1,6 @@
 import { useState, createContext, useContext, useEffect } from "react";
 import { getAllJobs, postJob, getJob, updateJob, deleteJob } from "../api/api.js";
-import {useAuth} from './AuthContext.jsx'
+import { useAuth } from './AuthContext.jsx'
 
 export const JobContext = createContext();
 
@@ -9,14 +9,17 @@ export function JobContextProvider({ children }) {
     const [jobs, setJobs] = useState([]);
     const [job, setJob] = useState({});
     const [error, setError] = useState();
-    const {token} = useAuth();
+    const [search, setSearch] = useState('');
+    const [status, setStatus] = useState('All');
+
+    const { token } = useAuth();
 
     const fetchAllJobs = async () => {
         setLoading(true);
         try {
             const data = (await getAllJobs()).data;
             setJobs(data);
-        } catch(error) {
+        } catch (error) {
             setError(error.message);
         } finally {
             setLoading(false);
@@ -75,14 +78,26 @@ export function JobContextProvider({ children }) {
 
     const clearError = () => setError(null);
 
+    const searchedJobs = jobs.filter(job => job.company.toLowerCase().includes(search.toLowerCase()) || job.role.toLowerCase().includes(search.toLowerCase()));
+
+    const filteredJobs = searchedJobs.filter(job => (status === 'All' || job.status === status));
+
     useEffect(() => {
-        if(token) fetchAllJobs();
+        if (token) fetchAllJobs();
         else setJobs([]);
     }, [token]);
 
     return (
-        <JobContext.Provider value={{ loading, jobs, job, error, fetchAllJobs, fetchJobById, createJob, editJob, removeJob, clearError }}>
+        <JobContext.Provider value={{ loading, jobs, job, error, fetchAllJobs, fetchJobById, createJob, editJob, removeJob, clearError, search, setSearch, filteredJobs, status, setStatus, searchedJobs }}>
             {children}
         </JobContext.Provider>
     )
 }
+
+
+
+/*
+
+
+
+*/
