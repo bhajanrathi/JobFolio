@@ -36,9 +36,8 @@ router.get('/:id', async (req, res) => {
     }
 });
 
-const {_id, userId, ...allowedUpdates} = req.body;
-
 router.put('/:id', async (req, res) => {
+    const {_id, userId, ...allowedUpdates} = req.body;
     try {
         let job = await Job.findOneAndUpdate({ _id : req.params.id, userId: req.user.id }, { $set: allowedUpdates }, { returnDocument: 'after', runValidators: true });
         if (!job) return res.status(404).json({ "message": "Job not found!" });
